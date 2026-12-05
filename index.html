@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinnamoroll Birthday Surprise ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Quicksand', sans-serif;
+  color: #557b9e;
+  background: linear-gradient(180deg, #8ed5ff, #c8edff, #f4fbff);
+  text-align: center;
+}
+
+/* CLOUD BACKGROUND */
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 65px;
+  opacity: .8;
+  animation: cloudMove 22s linear infinite;
+}
+
+.cloud:nth-child(1) {
+  top: 10%;
+  left: -100px;
+}
+
+.cloud:nth-child(2) {
+  top: 45%;
+  left: -150px;
+  animation-delay: -8s;
+}
+
+.cloud:nth-child(3) {
+  top: 75%;
+  left: -120px;
+  animation-delay: -15s;
+}
+
+@keyframes cloudMove {
+  from { transform: translateX(-100px); }
+  to { transform: translateX(120vw); }
+}
+
+/* FLOATING CINNAMOROLL */
+.flying-cinnamoroll {
+  position: fixed;
+  width: 145px;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 8px #579acb55);
+  animation: flyCinnamoroll 4s ease-in-out infinite;
+}
+
+.cinna-left {
+  left: 2%;
+  top: 35%;
+}
+
+.cinna-right {
+  right: 2%;
+  top: 65%;
+  width: 120px;
+  animation-delay: 1.5s;
+}
+
+@keyframes flyCinnamoroll {
+  0%, 100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+  50% {
+    transform: translateY(-35px) rotate(8deg);
+  }
+}
+
+/* CINNAMOROLL BELOW TITLE */
+.cinna-under-title {
+  width: 160px;
+  height: auto;
+  display: block;
+  margin: 15px auto 20px;
+  animation: characterFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 8px #579acb55);
+}
+
+/* DECORATIONS */
+.sticker {
+  position: fixed;
+  font-size: 42px;
+  z-index: 1;
+  animation: float 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.s1 { left: 4%; top: 15%; }
+.s2 { right: 5%; top: 25%; animation-delay: 1s; }
+.s3 { left: 7%; bottom: 12%; animation-delay: 2s; }
+.s4 { right: 7%; bottom: 12%; animation-delay: .5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-18px) rotate(5deg); }
+}
+
+.star {
+  position: absolute;
+  color: white;
+  animation: twinkle 2s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+/* MAIN */
+.container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 500px;
+  margin: auto;
+  padding: 55px 0;
+}
+
+.tag {
+  display: inline-block;
+  background: rgba(255,255,255,.75);
+  border: 2px solid white;
+  border-radius: 30px;
+  padding: 9px 18px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  box-shadow: 0 5px 15px #6eaddb30;
+}
+
+h1 {
+  font-family: 'Fredoka', sans-serif;
+  color: white;
+  font-size: clamp(32px, 8vw, 48px);
+  margin: 18px 0 8px;
+  text-shadow: 3px 4px 0 #83bce7;
+  animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+  50% { transform: translateY(-8px); }
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #527da3;
+  margin-bottom: 10px;
+}
+
+@keyframes characterFloat {
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,.8);
+  border: 3px solid white;
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 12px 35px #5596c733;
+  backdrop-filter: blur(8px);
+}
+
+.photo-frame {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 18px;
+  padding: 7px;
+  background: white;
+  border: 3px solid #b4e2ff;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px #75b9e844;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 17px;
+}
+
+.photo-frame::after {
+  content: "✧";
+  position: absolute;
+  right: 12px;
+  top: 5px;
+  font-size: 28px;
+  color: white;
+  animation: twinkle 1s infinite alternate;
+}
+
+.photo-caption {
+  font-size: 12px;
+  margin-bottom: 18px;
+  color: #7b9fbd;
+}
+
+/* BUTTON */
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 22px;
+  margin: 7px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  color: #527da3;
+  background: #d9f1ff;
+  box-shadow: 0 5px 0 #a8d7f5;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: white;
+}
+
+.message,
+.secret {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  line-height: 1.8;
+  font-size: 14px;
+  animation: appear .6s ease;
+}
+
+.message {
+  background: #f0f9ff;
+}
+
+.secret {
+  background: #fff7fc;
+  border: 2px dashed #b8dcf7;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #5d8caf;
+}
+
+.heart {
+  color: #f5a9c9;
+}
+
+/* BALLOONS */
+.balloon {
+  position: fixed;
+  bottom: -100px;
+  font-size: 35px;
+  animation: balloonUp 12s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes balloonUp {
+  to {
+    transform: translateY(-120vh) rotate(20deg);
+  }
+}
+
+/* MOBILE */
+@media(max-width: 600px) {
+  .container {
+    padding-top: 40px;
+  }
+
+  .sticker {
+    font-size: 30px;
+  }
+
+  .flying-cinnamoroll {
+    width: 85px;
+  }
+
+  .cinna-right {
+    width: 75px;
+  }
+
+  .cinna-under-title {
+    width: 125px;
+  }
+
+  .photo-frame {
+    width: 170px;
+    height: 170px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING CINNAMOROLL -->
+<img src="./cinnamoroll.jpeg/1.png"
+     class="flying-cinnamoroll cinna-left"
+     alt="Cinnamoroll">
+
+<img src="./cinnamoroll.jpeg/3.png"
+     class="flying-cinnamoroll cinna-right"
+     alt="Cinnamoroll">
+
+<!-- CLOUDS -->
+<div class="sky">
+  <div class="cloud">☁️</div>
+  <div class="cloud">☁️</div>
+  <div class="cloud">☁️</div>
+</div>
+
+<!-- DECORATIONS -->
+<div class="sticker s1">☁️</div>
+<div class="sticker s2">🎀</div>
+<div class="sticker s3">🩵</div>
+<div class="sticker s4">🐾</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <div class="tag">A LITTLE BIRTHDAY SURPRISE FOR MY BABY BOY ♡</div>
+
+  <h1>Happy Birthday Oimme!</h1>
+
+  <p class="subtitle">
+    A special day for a special person ☁️
+  </p>
+
+  <!-- CINNAMOROLL BELOW SUBTITLE -->
+  <img
+    src="./cinnamoroll.jpeg/2.png"
+    class="cinna-under-title"
+    alt="Cinnamoroll"
+  >
+
+  <div class="card">
+
+    <div class="photo-frame">
+      <img src="./foto.jpg" alt="Birthday Photo">
+    </div>
+
+    <p class="photo-caption">
+      ♡ a little memory to keep forever ♡
+    </p>
+
+    <h2 style="font-family:Fredoka;color:#75acd6;">
+      Make a Wish! ✨
+    </h2>
+
+    <p style="font-size:13px;margin-top:8px;">
+      There's a little surprise waiting for you...
+    </p>
+
+    <button onclick="openMessage(); confetti();">
+      Open Your Letter 💌
+    </button>
+
+    <div class="message" id="message">
+
+      <h2 style="font-family:Fredoka;color:#75acd6;">
+        Dear Oimme! 🩵
+      </h2>
+
+      <p>
+        happy b'daayy yangg ke 16 sayaangg kuuuu👌🏻👌🏻
+        akuuu harapp hall halll baikk mengelilingii mu yaaa cintaaa.
+
+        <br><br>
+
+        jangann lupaaa berdoaaa untukk dirii sendiriii yyyaaaa
+        untukk umurr kamuu yaangg kee 16 inii semogaaa makinnn
+        sabarrr dannn banyakk uangg WKWKWKW
+
+        <br><br>
+
+        akuuu betulaaann gemess samaa kamuu babyyy,
+        youu reallyy likee myy bigg booyy withh cuteee faceee 🤏🏻🤏🏻
+        lovee uuu sayaangggg
+
+        <br><br>
+
+        semoga semua harapan kamu satu per satu bisa terwujud.
+        jangan lupa bahagia dan tetap jadi diri sendiri, ya bby!
+
+        <br><br>
+
+        Sending you lots of love and clouds! ☁️
+      </p>
+
+      <p style="font-size:23px;margin-top:12px;">
+        🎀 🩵 🧁
+      </p>
+
+    </div>
+
+    <button onclick="openSecret(); confetti();">
+      Secret Surprise ♡
+    </button>
+
+    <div class="secret" id="secret">
+
+      <div style="font-size:40px;">☁️💙☁️</div>
+
+      <h3 style="font-family:Fredoka;">
+        A Little Reminder
+      </h3>
+
+      <p>
+        You are someone worth celebrating.
+        Keep shining, keep dreaming, and never forget
+        how special this day is!
+      </p>
+
+      <p style="margin-top:10px;">
+        — with love, always ♡
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Made with <span class="heart">♥</span> and a little bit of magic
+    <br>
+    Cinnamoroll's Cloud World ☁️
+  </div>
+
+</div>
+
+<script>
+function openMessage() {
+  const message = document.getElementById("message");
+
+  message.style.display =
+    message.style.display === "block" ? "none" : "block";
+}
+
+function openSecret() {
+  const secret = document.getElementById("secret");
+
+  secret.style.display =
+    secret.style.display === "block" ? "none" : "block";
+}
+
+// TWINKLING STARS
+for (let i = 0; i < 35; i++) {
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.innerHTML = Math.random() > .5 ? "✦" : "✧";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = (10 + Math.random() * 15) + "px";
+  star.style.animationDelay = Math.random() * 2 + "s";
+
+  document.body.appendChild(star);
+}
+
+// FLOATING BALLOONS
+const balloons = ["🎈", "🩵", "☁️", "🎀"];
+
+for (let i = 0; i < 9; i++) {
+  const balloon = document.createElement("div");
+
+  balloon.className = "balloon";
+  balloon.textContent = balloons[i % balloons.length];
+  balloon.style.left = Math.random() * 100 + "%";
+  balloon.style.animationDelay = Math.random() * 12 + "s";
+  balloon.style.animationDuration =
+    (10 + Math.random() * 8) + "s";
+
+  document.body.appendChild(balloon);
+}
+
+// CONFETTI
+function confetti() {
+  const symbols = ["🩵", "☁️", "🎀", "✨", "♡"];
+
+  for (let i = 0; i < 35; i++) {
+    const item = document.createElement("div");
+
+    item.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.position = "fixed";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.top = "-30px";
+    item.style.fontSize = "22px";
+    item.style.zIndex = "10";
+    item.style.pointerEvents = "none";
+
+    document.body.appendChild(item);
+
+    const animation = item.animate([
+      {
+        transform: "translateY(0) rotate(0deg)",
+        opacity: 1
+      },
+      {
+        transform: `translateY(110vh) rotate(${Math.random() * 600}deg)`,
+        opacity: 0
+      }
+    ], {
+      duration: 2000 + Math.random() * 2500,
+      easing: "ease-in"
+    });
+
+    animation.onfinish = () => item.remove();
+  }
+}
+</script>
+
+</body>
+</html>
